@@ -59,6 +59,7 @@
     wordGame = connectionGame = null;
     document.title = 'Mockle — Create a Game';
     app.innerHTML = header() + `<main class="mock-picker"><div class="mock-intro"><b>Game maker</b><h2>What should your friend play?</h2><p>Choose a format, set the hidden answers, and create a tagged player link.</p></div><div class="mock-choices">${Object.entries(modes).map(([key, m]) => `<button data-mode="${key}"><span class="mock-preview">${'<i></i>'.repeat(Math.min(m[1], 8))}</span><span><strong>${m[0]}</strong><small>${m[1]} answer${m[1] > 1 ? 's' : ''} · ${m[2]} guesses</small></span></button>`).join('')}<button data-mode="connections"><span class="mock-preview"><i></i><i></i><i></i><i></i></span><span><strong>Connections</strong><small>4 custom groups · 4 mistakes</small></span></button></div><p class="mock-note">✦ Custom answers are encoded into the player link and never shown on the game screen.</p></main>${footer()}`;
+    app.querySelector('.mock-note').insertAdjacentHTML('beforebegin', '<p><a href="' + rootPath + 'cards/">Make printable QR cards · Import Excel</a></p>');
     app.querySelectorAll('[data-mode]').forEach(button => { button.onclick = () => setup(button.dataset.mode); });
     if (changeUrl) history.replaceState({}, '', rootPath);
     scrollTo(0, 0);
@@ -226,8 +227,29 @@
     if (data.m === 'connections') return Array.isArray(data.g) && data.g.length === 4 && data.g.every(group => Array.isArray(group) && group.length === 2 && typeof group[0] === 'string' && group[0].length <= 50 && ((typeof group[1] === 'string' && group[1].length <= 120) || (Array.isArray(group[1]) && group[1].length === 4)));
     return Boolean(modes[data.m]) && Array.isArray(data.w) && data.w.length === modes[data.m][1] && data.w.every(word => typeof word === 'string' && word.length <= 5);
   }
+  async function loadCard(code) {
+    const original = location.href;
+    app.textContent = 'Opening puzzle…';
+    try {
+      const { endpoint, key } = await import(rootPath + 'src/project.js');
+      if (!key || !/^[a-f0-9]{32}$/.test(code)) throw Error();
+      const response = await fetch(endpoint + '/rest/v1/mockle_puzzles?select=puzzle&code=eq.' + code, {
+        headers: { apikey: key, 'x-mockle-code': code }, cache: 'no-store'
+      });
+      if (!response.ok) throw Error();
+      const data = (await response.json())[0]?.puzzle;
+      if (!valid(data)) throw Error();
+      if (location.href !== original) return;
+      if (data.m === 'connections') startConnections(false, data);
+      else startWords(data.m, false, data);
+    } catch {
+      if (location.href === original) app.textContent = 'This puzzle is unavailable. Try again later or check the link with the sender.';
+    }
+  }
   function route() {
     const hash = location.hash.slice(1);
+    const code = new URLSearchParams(location.search).get('g');
+    if (!hash && code) return loadCard(code);
     if (hash.startsWith('play=')) { try { const data = unpack(hash.slice(5)); if (!valid(data)) throw new Error(); data.m === 'connections' ? startConnections(false, data) : startWords(data.m, false, data); return; } catch (_) { picker(false); return; } }
     if (hash.startsWith('edit=')) { try { const data = unpack(hash.slice(5)); if (!validDraft(data)) throw new Error(); setup(data.m, data, false); return; } catch (_) { picker(false); return; } }
     if (hash.startsWith('create=')) { const mode = hash.slice(7); if (mode === 'connections' || modes[mode]) { setup(mode, null, false); return; } }

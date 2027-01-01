@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockle · Puzzle cards</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;color:#16251f;margin:0;background:#fafaf7}
+main{max-width:940px;margin:auto;padding:32px 18px}a{color:#18523b}h1{font: bold 42px Georgia;margin:15px 0}h2{font-size:18px}
+section{background:white;padding:20px;border:1px solid #ddd;border-radius:12px;margin:16px 0}
+button,input,select,.file{font:inherit;color:inherit;max-width:100%;padding:9px 13px;border:1px solid #a9b3ac;border-radius:8px;background:white;margin:4px 0}
+button,.file{cursor:pointer;font-weight:600}button:hover,.file:hover{background:#edf4ee}.primary{background:#16583f;color:white}.primary:hover{background:#124531}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid #eee;padding:8px 0}.row label{flex:1;min-width:150px;overflow-wrap:anywhere}
+#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}#fields input{display:block;width:100%}
+#status{color:#933421;font-weight:bold;overflow-wrap:anywhere}details{margin-top:24px;font-size:14px}
+.sheet{display:grid;grid-template-columns:repeat(2,1fr);max-width:7.5in;margin:auto;background:white}
+article{border:1px dashed #bbb;display:grid;place-items:center;text-align:center;padding:8px;overflow-wrap:anywhere;min-width:0}
+article strong{font: bold 18px Georgia;max-width:100%}article img{width:1.52in;max-width:100%;image-rendering:pixelated}
+article small{font-size:12px}.Christmas{color:#14543e;border-top:3px solid #a13332}.Birthday{color:#622688;border-top:3px solid #ffba34}
+@page{size:letter portrait;margin:.5in}
+@media print{main{display:none}body{background:white}.sheet{break-after:page;grid-template-rows:repeat(4,2.48in)}.sheet:last-child{break-after:auto}article{break-inside:avoid}}
+</style>
+<main>
+<a href="../">← Mockle</a>
+<h1>Puzzle cards</h1>
+<p>Make one puzzle per person. Print eight cards per US Letter sheet or choose Save as PDF in the print window.</p>
+<section id="account" hidden><h2>Saved puzzles</h2>
+<form id="login"><input required type="email" placeholder="Email" aria-label="Email" autocomplete="username">
+<input required type="password" placeholder="Password" aria-label="Password" autocomplete="current-password">
+<button>Sign in</button></form><button id="logout" hidden>Sign out</button></section>
+<section><h2>Start a batch</h2>
+<p id="mode">Local mode · Download your workbook before leaving. Changes require a new QR code.</p>
+<button id="template">Excel template</button>
+<label class="file">Import Excel<input hidden type="file" accept=".xlsx" id="upload"></label>
+<button id="new">New puzzle</button>
+<p>Fill in either tab, one row per person. Use commas between group words and order groups from easiest to hardest. Import adds new puzzles.</p>
+</section>
+<section id="editor" hidden><form id="edit"><h2>Edit puzzle</h2><select id="game" aria-label="Game"></select><div id="fields"></div>
+<button class="primary">Save puzzle</button> <button type="button" id="cancel">Cancel</button></form></section>
+<p id="status" role="status"></p>
+<section id="list" hidden><h2>Your puzzles</h2>
+<label><input type="checkbox" id="all" checked> Select all</label>
+<select id="theme" aria-label="Card style"><option>Simple</option><option>Christmas</option><option>Birthday</option></select>
+<button id="print" class="primary">Print selected</button> <button id="export">Export workbook</button><div id="rows"></div></section>
+<details><summary>Parody notice</summary>Unofficial family parody. No affiliation with the original games or publishers.</details>
+</main><div id="cards"></div>
+<script src="../dashboard.js"></script></html>
