@@ -12,6 +12,7 @@ button,.file{cursor:pointer;font-weight:600}button:hover,.file:hover{background:
 #status{color:#933421;font-weight:bold;overflow-wrap:anywhere}details{margin-top:24px;font-size:14px}
 .sheet{display:grid;grid-template-columns:repeat(2,1fr);max-width:7.5in;margin:auto;background:white}
 article{border:1px dashed #bbb;display:grid;place-items:center;text-align:center;padding:8px;overflow-wrap:anywhere;min-width:0}
+body:has(#show-names:not(:checked)) #cards article strong{display:none}
 article strong{font: bold 18px Georgia;max-width:100%}article img{width:1.52in;max-width:100%;image-rendering:pixelated}
 article small{font-size:12px}.Christmas{color:#14543e;border-top:3px solid #a13332}.Birthday{color:#622688;border-top:3px solid #ffba34}
 @page{size:letter portrait;margin:.5in}
@@ -38,6 +39,7 @@ article small{font-size:12px}.Christmas{color:#14543e;border-top:3px solid #a133
 <section id="list" hidden><h2>Your puzzles</h2>
 <label><input type="checkbox" id="all" checked> Select all</label>
 <select id="theme" aria-label="Card style"><option>Simple</option><option>Christmas</option><option>Birthday</option></select>
+<label><input type="checkbox" id="show-names" checked> Show names on cards</label>
 <button id="print" class="primary">Print selected</button> <button id="export">Export workbook</button><div id="rows"></div></section>
 <details><summary>Parody notice</summary>Unofficial family parody. No affiliation with the original games or publishers.</details>
 </main><div id="cards"></div>
